@@ -10,5 +10,13 @@ resource "aws_macie2_member" "macie2_members" {
   status                                = each.value.status
   tags                                  = each.value.tags
   tags_all                              = each.value.tags_all
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      update = timeouts.value.update
+    }
+  }
 }
 
